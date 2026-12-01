@@ -3,7 +3,7 @@ from pathlib import Path
 import jupytext
 from nbformat.v4 import new_code_cell, new_markdown_cell
 
-MY_USER = "<MY_USER>"  # your GitHub username
+MY_USER = "suhanisinghal274"  # your GitHub username
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "transformers accelerate datasets"
 PIP = {  # extra packages per notebook (Colab already has torch/torchvision/matplotlib)
