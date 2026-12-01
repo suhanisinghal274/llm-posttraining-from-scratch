@@ -16,6 +16,8 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 # 2. Keep the platform's CUDA build of torch: pin it so pip can't replace it, and install only what's missing.
 pip freeze | grep -E '^torch==' > /tmp/torch-pin.txt
 pip install -q -c /tmp/torch-pin.txt peft trl lm-eval 2>&1 | grep -viE 'dependency resolver|requires|incompatible' | tail -3
+# Old preinstalled torchao (e.g. 0.10 on Kaggle) makes recent peft refuse to load LoRA; nothing here uses it.
+pip uninstall -y -q torchao 2>/dev/null || true
 python -c "import torch; assert torch.cuda.is_available(), 'torch has no CUDA'; print('torch', torch.__version__, '| CUDA ok')" || exit 1
 
 # 3. Run each notebook on one GPU; results/*.json are written by the notebooks themselves.
