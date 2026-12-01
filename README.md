@@ -20,6 +20,13 @@ Everything runs on a free Colab/Kaggle **T4 (16 GB, fp16 only, no bf16)**.
 Each notebook starts with its own `pip install` cell. For 03 → 03b/03c in separate sessions, set
 `HF_REPO` in the config cell of all three (03 pushes the adapter and generations; 03b/03c pull them).
 
+**All GPU notebooks in one go (Colab or Kaggle, T4, internet on):**
+```bash
+!git clone -q https://github.com/suhanisinghal274/llm-posttraining-from-scratch repo
+!cd repo && bash scripts/run_all.sh
+```
+Runs 01 → 03 → 03b → 03c, checks for a GPU first, keeps the platform's CUDA build of torch, and prints each result as it finishes.
+
 **Locally:**
 ```bash
 pip install -r requirements.txt
