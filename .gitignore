@@ -1,0 +1,6 @@
+data/
+outputs/
+input.txt
+wandb/
+.ipynb_checkpoints/
+__pycache__/

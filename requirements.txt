@@ -1,0 +1,12 @@
+torch>=2.3
+torchvision
+transformers>=4.51
+accelerate>=1.0
+datasets>=3.0
+peft>=0.15
+trl>=0.20
+lm-eval>=0.4.8
+huggingface_hub
+matplotlib
+numpy
+jupytext
