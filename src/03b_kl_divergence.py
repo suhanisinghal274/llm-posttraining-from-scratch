@@ -18,7 +18,7 @@ os.makedirs("results", exist_ok=True)
 
 adapter = HF_REPO or LOCAL_ADAPTER
 tok = AutoTokenizer.from_pretrained(MODEL_ID)
-base = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=torch.float32).to("cuda")
+base = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.float32).to("cuda")
 model = PeftModel.from_pretrained(base, adapter).eval()
 
 if not os.path.exists(GEN_FILE) and HF_REPO:  # fresh Colab session: pull generations saved by 03

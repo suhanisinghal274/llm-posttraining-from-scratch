@@ -37,13 +37,13 @@ print(train_ds[0]["messages"])
 
 # %%
 tok = AutoTokenizer.from_pretrained(MODEL_ID)
-model = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=torch.float32).to("cuda")
+model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.float32).to("cuda")
 
 lora = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, target_modules="all-linear", task_type="CAUSAL_LM")
 cfg = SFTConfig(
     output_dir=OUT_DIR, max_length=512, num_train_epochs=1,
     per_device_train_batch_size=4, gradient_accumulation_steps=4, per_device_eval_batch_size=8,
-    learning_rate=2e-4, lr_scheduler_type="cosine", warmup_ratio=0.05,
+    learning_rate=2e-4, lr_scheduler_type="cosine", warmup_steps=6,          # ~5% of 125 optimizer steps
     fp16=True,                      # autocast fp16; master weights stay fp32
     logging_steps=10, save_strategy="no", report_to="none", seed=SEED,
 )
