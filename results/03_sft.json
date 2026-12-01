@@ -1,0 +1,9 @@
+{
+  "heldout_loss_base": 2.147279977798462,
+  "heldout_loss_sft": 1.262508511543274,
+  "n_train": 2000,
+  "n_eval": 50,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "source": "Kaggle T4, 1 Dec 2026 (values copied from run output)"
+}

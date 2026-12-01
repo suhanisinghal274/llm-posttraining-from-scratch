@@ -1,6 +1,7 @@
 """Read results/*.json and rewrite the Results table in README.md (between the RESULTS markers)."""
-import json, re
+import json, re, sys
 from pathlib import Path
+sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
 
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "results"

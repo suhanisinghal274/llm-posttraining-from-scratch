@@ -1,0 +1,15 @@
+{
+  "base": {
+    "gsm8k": 0.35,
+    "mmlu": 0.47
+  },
+  "sft": {
+    "gsm8k": 0.28,
+    "mmlu": 0.456
+  },
+  "metrics": {
+    "gsm8k": "exact_match,flexible-extract (limit=100)",
+    "mmlu": "acc (limit=5 per subject, 57 subjects)"
+  },
+  "source": "Kaggle T4, 1 Dec 2026 (values copied from run output)"
+}

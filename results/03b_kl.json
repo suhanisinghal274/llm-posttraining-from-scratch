@@ -1,0 +1,41 @@
+{
+  "n_tokens": 6826,
+  "forward_kl_mean": 0.06108007952570915,
+  "forward_kl_median": 0.024024972692131996,
+  "reverse_kl_mean": 0.0538945309817791,
+  "reverse_kl_median": 0.02175407111644745,
+  "top_tokens_by_forward_kl_partial": [
+    {
+      "rank": 1,
+      "token": " It",
+      "fwd": 4.8427,
+      "rev": 0.693,
+      "context": " as a self-governing territory within the United Kingdom."
+    },
+    {
+      "token": "<|im_end|>",
+      "fwd": 3.6716,
+      "rev": 2.1163,
+      "context": " Holidays: 7 Ways to Stay Calm and Happy!"
+    },
+    {
+      "token": "1",
+      "fwd": 2.8897,
+      "rev": 2.2028,
+      "context": "(start of response)"
+    },
+    {
+      "token": "There",
+      "fwd": 1.788,
+      "rev": 1.709,
+      "context": "(start of response)"
+    },
+    {
+      "token": "Here",
+      "fwd": 1.645,
+      "rev": 1.04,
+      "context": "(start of response)"
+    }
+  ],
+  "source": "Kaggle T4, 1 Dec 2026 (values copied from run output)"
+}
