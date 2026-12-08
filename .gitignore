@@ -5,3 +5,7 @@ wandb/
 .ipynb_checkpoints/
 __pycache__/
 logs/
+
+# Private planning files (not for the public repo)
+*.xlsx
+28-Day Post-Training Sprint Plan.pdf
