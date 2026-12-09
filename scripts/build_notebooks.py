@@ -13,6 +13,7 @@ PIP = {  # extra packages per notebook (Colab already has torch/torchvision/matp
     "03": f"-U {BASE} peft trl",
     "03b": f"-U {BASE} peft",
     "03c": f"-U {BASE} peft lm-eval",
+    "04": f"-U {BASE} peft trl",
 }
 
 (ROOT / "notebooks").mkdir(exist_ok=True)
