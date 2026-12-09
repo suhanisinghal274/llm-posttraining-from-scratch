@@ -1,0 +1,18 @@
+{
+  "from_scratch": {
+    "pref_acc": 0.57,
+    "mean_margin": 0.272491896096617,
+    "loss": 0.6907736506697256
+  },
+  "trl": {
+    "pref_acc": 0.56,
+    "mean_margin": 0.2804063052684069,
+    "loss": 0.6560530365630984
+  },
+  "sanity_loss_step0": 0.6931,
+  "n_train": 2000,
+  "n_eval": 200,
+  "beta": 0.1,
+  "lr": 5e-05,
+  "source": "Kaggle T4, 9 Dec 2026 (values copied from run output)"
+}
