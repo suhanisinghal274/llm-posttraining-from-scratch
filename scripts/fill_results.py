@@ -10,8 +10,8 @@ def load(name):
     p = R / name
     return json.loads(p.read_text()) if p.exists() else {}
 
-m00, m01, m03, m03b, m03c, m04 = (load(f) for f in
-    ["00_mnist.json", "01_tiny_gpt.json", "03_sft.json", "03b_kl.json", "03c_eval.json", "04_dpo.json"])
+m00, m01, m03, m03b, m03c, m04, m05 = (load(f) for f in
+    ["00_mnist.json", "01_tiny_gpt.json", "03_sft.json", "03b_kl.json", "03c_eval.json", "04_dpo.json", "05_grpo.json"])
 
 def fmt(x, spec=".4f"):
     return "TODO" if x is None else format(x, spec)
@@ -31,6 +31,7 @@ rows = [
     ("MMLU, base → SFT (03c)", arrow(ev("base", "mmlu"), ev("sft", "mmlu"), ".3f")),
     ("DPO held-out preference accuracy, from scratch / TRL (04)",
      "TODO" if not m04 else f"{m04['from_scratch']['pref_acc']:.3f} / {m04['trl']['pref_acc']:.3f}"),
+    ("GRPO on GSM8K, accuracy base → GRPO (05, run 1)", arrow(m05.get("gsm8k_acc_before"), m05.get("gsm8k_acc_after"), ".3f")),
 ]
 table = "| Metric | Value |\n|---|---|\n" + "\n".join(f"| {k} | {v} |" for k, v in rows)
 

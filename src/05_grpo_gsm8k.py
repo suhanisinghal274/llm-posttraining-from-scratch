@@ -11,9 +11,10 @@ import os
 MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"        # same base model as notebooks 03 and 04
 N_TRAIN = int(os.environ.get("N_TRAIN", 250))   # training questions; set N_TRAIN=40 for a quick test run
 N_EVAL = 100      # held-out test questions, scored before and after training
-GROUP = 4         # GRPO "group size": answers sampled per question (more = better advantage estimate, slower)
+GROUP = int(os.environ.get("GROUP", 4))   # GRPO "group size": answers sampled per question (more = better advantage estimate, slower)
 MAX_NEW = 256     # max tokens per answer; enough for a short worked solution
-LR = 5e-6         # learning rate (RL needs a smaller one than SFT, or the model drifts off)
+LR = float(os.environ.get("LR", 5e-6))    # learning rate; run 1 used 5e-6 and barely moved, LoRA usually needs 1e-5 or more
+TAG = os.environ.get("TAG", "")           # suffix for result files, e.g. TAG=_run2 keeps run 1's results
 SEED = 0
 
 # %% Imports and setup
@@ -131,17 +132,22 @@ print(f"GSM8K accuracy: before {acc_before:.3f} -> after {acc_after:.3f}")
 
 # Mean reward per logged step = fraction of sampled answers that were correct. It should trend upward.
 curve = [(h["step"], h["reward"]) for h in trainer.state.log_history if "reward" in h]
+# Share of questions where all GROUP answers got the same reward (all right or all wrong).
+# Those give zero advantage, so GRPO learns nothing from them. High values mean little learning signal.
+zero_std = [(h["step"], h["frac_reward_zero_std"]) for h in trainer.state.log_history if "frac_reward_zero_std" in h]
+print("share of questions with no learning signal:", [(s, round(z, 2)) for s, z in zero_std])
 print("reward curve (step, mean reward):", [(s, round(r, 3)) for s, r in curve])
 
 json.dump({"gsm8k_acc_before": acc_before, "gsm8k_acc_after": acc_after, "n_train": N_TRAIN, "n_eval": N_EVAL,
-           "group_size": GROUP, "lr": LR, "reward_curve": curve}, open("results/05_grpo.json", "w"), indent=2)
+           "group_size": GROUP, "lr": LR, "reward_curve": curve, "frac_reward_zero_std": zero_std},
+          open(f"results/05_grpo{TAG}.json", "w"), indent=2)
 
 try:  # save a plot too (the JSON keeps the numbers if the plot can't be made)
     import matplotlib.pyplot as plt
     plt.figure(figsize=(7, 3.5))
     plt.plot([s for s, _ in curve], [r for _, r in curve], marker="o")
     plt.xlabel("training step"); plt.ylabel("mean reward (fraction correct)"); plt.title("GRPO on GSM8K: reward curve")
-    plt.savefig("results/05_grpo_reward.png", dpi=120, bbox_inches="tight")
+    plt.savefig(f"results/05_grpo_reward{TAG}.png", dpi=120, bbox_inches="tight")
 except Exception as e:
     print("plot skipped:", e)
 
