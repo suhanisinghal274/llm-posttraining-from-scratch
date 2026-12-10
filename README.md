@@ -48,6 +48,7 @@ Notebooks are generated from `src/` with `python scripts/build_notebooks.py`.
 | MMLU, base → SFT (03c) | 0.470 → 0.456 (-0.014) |
 | DPO held-out preference accuracy, from scratch / TRL (04) | 0.570 / 0.560 |
 | GRPO on GSM8K, accuracy base → GRPO (05, run 1) | 0.320 → 0.350 (+0.030) |
+| GRPO on GSM8K, accuracy base → GRPO (05, run 2) | 0.320 → 0.360 (+0.040) |
 <!-- RESULTS:END -->
 
 **What the numbers say (Week 1).** LoRA SFT on 2k Alpaca examples cut held-out loss by ~41%. The model moved little overall (median per-token KL ≈ 0.02 nats), and the shift sits in a few tokens: how answers start ("Here", "There", "1") and when to stop (`<|im_end|>`). It cost some general ability: GSM8K 35% → 28% and MMLU 47.0% → 45.6%. With 100 GSM8K questions the 95% interval is roughly ±9 points, so the GSM8K drop is suggestive rather than conclusive; the MMLU change is within noise. Runs: MNIST on Colab T4, the rest on Kaggle T4 (1 Dec 2026). Tiny-GPT bigram baseline val loss: 2.4828.
@@ -55,5 +56,7 @@ Notebooks are generated from `src/` with `python scripts/build_notebooks.py`.
 **DPO from scratch (04).** A hand-written DPO loss gives exactly ln 2 ≈ 0.6931 before training (policy = reference), and after one epoch on 2,000 UltraFeedback pairs it matches TRL's `DPOTrainer`: held-out preference accuracy 0.570 vs 0.560 on the same 200 pairs, scored by one shared function. The effect is small (200 pairs give about ±7 points), which is expected for a 0.5B model with LoRA and one epoch. Training margins reached +1.5 while held-out margins stayed near +0.27, a sign the model fits training pairs faster than it generalises. TRL's lower held-out loss (0.656 vs 0.691) likely comes from differences in learning-rate schedule and how it formats the end of each answer. Kaggle T4, 9 Dec 2026.
 
 **GRPO on GSM8K (05), run 1: a null result.** TRL's `GRPOTrainer` with a correctness reward (1 if the final number matches), 250 training questions, 4 sampled answers per question, LoRA, learning rate 5e-6. GSM8K accuracy went 0.32 → 0.35 on 100 held-out questions, but the 95% interval on that difference is about ±13 points, and the reward curve stayed flat (first half 0.37, second half 0.35). The likely causes: a learning rate too small for LoRA, only 62 steps, and groups of 4 where all answers are right or all wrong give zero advantage, so no learning signal. Run 2 raises the learning rate and group size and logs how often groups have no signal. Plot: [results/05_grpo_reward.png](results/05_grpo_reward.png). Kaggle T4, 10 Dec 2026.
+
+**GRPO run 2: a small step in the right direction.** Learning rate 3e-5 and 8 answers per question. Mean training reward rose to 0.43 (run 1: 0.36) and now trends slightly up (+0.03 over the run), and GSM8K went 0.32 → 0.36, still inside the ±13-point noise. Even with 8 answers, about a third of questions (33% on average) gave no learning signal because every answer scored the same. A clearer result needs many more steps than one epoch over 250 questions. Plot: [results/05_grpo_reward_compare.png](results/05_grpo_reward_compare.png).
 
 Notes: [notes/kl.md](notes/kl.md) · Progress: [learning-log.md](learning-log.md)
