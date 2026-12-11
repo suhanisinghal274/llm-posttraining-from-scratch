@@ -51,6 +51,14 @@ Notebooks are generated from `src/` with `python scripts/build_notebooks.py`.
 | GRPO on GSM8K, accuracy base → GRPO (05, run 2) | 0.320 → 0.360 (+0.040) |
 <!-- RESULTS:END -->
 
+**SFT vs DPO vs GRPO at a glance**
+
+| Method | What it learns from | Data it needs | Notebook | Result here |
+|---|---|---|---|---|
+| SFT | Copies demonstration answers (next-token cross-entropy) | Prompt → good answer | 03 | Held-out loss 2.15 → 1.26; cost GSM8K 0.35 → 0.28 |
+| DPO | Prefers the chosen answer over the rejected one, relative to a frozen reference | Prompt → chosen + rejected answer | 04 | Preference accuracy 0.570 (from scratch) vs 0.560 (TRL) |
+| GRPO | Rewards its own sampled answers; each answer is compared with its group's average | Prompts + an automatic checker | 05 | GSM8K 0.32 → 0.36 (run 2), within noise |
+
 **What the numbers say (Week 1).** LoRA SFT on 2k Alpaca examples cut held-out loss by ~41%. The model moved little overall (median per-token KL ≈ 0.02 nats), and the shift sits in a few tokens: how answers start ("Here", "There", "1") and when to stop (`<|im_end|>`). It cost some general ability: GSM8K 35% → 28% and MMLU 47.0% → 45.6%. With 100 GSM8K questions the 95% interval is roughly ±9 points, so the GSM8K drop is suggestive rather than conclusive; the MMLU change is within noise. Runs: MNIST on Colab T4, the rest on Kaggle T4 (1 Dec 2026). Tiny-GPT bigram baseline val loss: 2.4828.
 
 **DPO from scratch (04).** A hand-written DPO loss gives exactly ln 2 ≈ 0.6931 before training (policy = reference), and after one epoch on 2,000 UltraFeedback pairs it matches TRL's `DPOTrainer`: held-out preference accuracy 0.570 vs 0.560 on the same 200 pairs, scored by one shared function. The effect is small (200 pairs give about ±7 points), which is expected for a 0.5B model with LoRA and one epoch. Training margins reached +1.5 while held-out margins stayed near +0.27, a sign the model fits training pairs faster than it generalises. TRL's lower held-out loss (0.656 vs 0.691) likely comes from differences in learning-rate schedule and how it formats the end of each answer. Kaggle T4, 9 Dec 2026.
