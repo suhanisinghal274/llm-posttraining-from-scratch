@@ -3,6 +3,8 @@
 A 28-day sprint through LLM post-training: from a hand-written PyTorch loop to SFT, preference tuning and RL.
 Everything runs on a free Colab/Kaggle **T4 (16 GB, fp16 only, no bf16)**.
 
+**Write-up:** [LLM Post-Training From Scratch on a Free GPU: SFT, DPO, GRPO and Self-Distillation](https://medium.com/@singhal.suhani274/llm-post-training-from-scratch-on-a-free-gpu-sft-dpo-grpo-and-self-distillation-791550ffb17f) (Medium): the theory behind each method, worked examples, and what these results mean.
+
 ## Notebooks
 
 | # | Notebook | What it does | T4 runtime (approx.) |
