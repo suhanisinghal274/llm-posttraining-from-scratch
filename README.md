@@ -15,6 +15,8 @@ Everything runs on a free Colab/Kaggle **T4 (16 GB, fp16 only, no bf16)**.
 | 03 | [03_sft_lora](notebooks/03_sft_lora.ipynb) | LoRA SFT of Qwen2.5-0.5B-Instruct on 2k Alpaca examples; held-out loss + base vs SFT generations | ~15 min |
 | 03b | [03b_kl_divergence](notebooks/03b_kl_divergence.ipynb) | Per-token forward/reverse KL between SFT and base | ~3 min |
 | 03c | [03c_eval_harness](notebooks/03c_eval_harness.ipynb) | lm-evaluation-harness: gsm8k + MMLU, base vs SFT | ~25 min |
+| 04 | [04_dpo_from_scratch](notebooks/04_dpo_from_scratch.ipynb) | Hand-written DPO loss vs TRL's `DPOTrainer` on 2k UltraFeedback pairs, scored the same way | not recorded |
+| 05 | [05_grpo_gsm8k](notebooks/05_grpo_gsm8k.ipynb) | GRPO on GSM8K with a correctness reward; two runs, before vs after accuracy | not recorded |
 
 ## How to run
 
@@ -69,4 +71,6 @@ Notebooks are generated from `src/` with `python scripts/build_notebooks.py`.
 
 **GRPO run 2: a small step in the right direction.** Learning rate 3e-5 and 8 answers per question. Mean training reward rose to 0.43 (run 1: 0.36) and now trends slightly up (+0.03 over the run), and GSM8K went 0.32 → 0.36, still inside the ±13-point noise. Even with 8 answers, about a third of questions (33% on average) gave no learning signal because every answer scored the same. A clearer result needs many more steps than one epoch over 250 questions. Plot: [results/05_grpo_reward_compare.png](results/05_grpo_reward_compare.png).
 
-Notes: [notes/kl.md](notes/kl.md) · Progress: [learning-log.md](learning-log.md)
+Notes: [SFT](notes/sft.md) · [KL](notes/kl.md) · [DPO](notes/dpo.md) · [GRPO](notes/grpo.md) · [RLHF](notes/rlhf.md) · Progress: [learning-log.md](learning-log.md)
+
+Built with Claude (Anthropic) as an AI pair-programmer.
